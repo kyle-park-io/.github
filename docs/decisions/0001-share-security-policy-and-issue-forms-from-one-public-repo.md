@@ -2,7 +2,7 @@
 
 > Status: accepted
 > Date: 2026-11-28
-> Decision makers: Kyle Park (account owner)
+> Decision makers: Kyle Park
 > Related: kyle-server `docs/decisions/0001-allow-search-crawlers-and-keep-ai-training-crawlers-blocked.md`
 
 ## Context
