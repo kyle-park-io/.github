@@ -18,4 +18,4 @@ Folders and files in this repository. Paths count from the repository root.
 
 ## License
 
-No license has been chosen yet. Until one is added, the files here may be read but not copied.
+[MIT](LICENSE)
