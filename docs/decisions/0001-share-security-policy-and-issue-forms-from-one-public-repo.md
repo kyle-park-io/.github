@@ -1,31 +1,29 @@
-# 0001. 보안 신고 안내와 이슈 양식을 공개 레포 하나에서 모든 레포에 건다
+# 0001. Share the security policy and issue forms from one public repository
 
-> 상태: 채택
-> 날짜: 2026-11-28
-> 정한 사람: 요청자("권장으로 하자", "좋아좋아.권장하는데로 다하고", 2026-11-28)
-> 이어지는 문서: skills `docs/REPO-LIFECYCLE.md` 1절, kyle-server `docs/decisions/0001-allow-search-crawlers-and-keep-ai-training-crawlers-blocked.md`
+> Status: accepted
+> Date: 2026-11-28
+> Decision makers: Kyle Park (account owner)
+> Related: kyle-server `docs/decisions/0001-allow-search-crawlers-and-keep-ai-training-crawlers-blocked.md`
 
-## 맥락
+## Context
 
-- 2026-11-28에 공개 레포 67개의 커뮤니티 프로필을 읽었더니 평균 18점이었고, `SECURITY.md`가 있는 레포는 없었다.
-- GitHub는 계정의 공개 `.github` 레포에 둔 파일을 그 파일이 없는 모든 레포에 보여 준다. 원문: 「GitHub will use and display default files for any repository owned by the account, regardless of the destination repository's visibility, that does not have its own file of that type」. 다만 「You cannot create a default license file」([GitHub 문서](https://github.com/github/docs/blob/main/content/communities/setting-up-your-project-for-healthy-contributions/creating-a-default-community-health-file.md), 2026-11-28 열람).
+- On 2026-11-28 the community profiles of the 67 public repositories averaged 18%, and none had a `SECURITY.md`.
+- GitHub shows the files in an account's public `.github` repository in every repository that lacks its own: "GitHub will use and display default files for any repository owned by the account, regardless of the destination repository's visibility, that does not have its own file of that type". It also says "You cannot create a default license file" ([GitHub Docs](https://github.com/github/docs/blob/main/content/communities/setting-up-your-project-for-healthy-contributions/creating-a-default-community-health-file.md), read 2026-11-28).
 
-## 결정
+## Decision
 
-- 이 레포에 `SECURITY.md`와 이슈 양식(`.github/ISSUE_TEMPLATE/`)을 한 벌 둔다. 레포마다 같은 파일을 복사하지 않는다.
-- 보안 신고는 메일 대신 GitHub의 비공개 취약점 신고(private vulnerability reporting)로 받는다. 개인 메일을 공개 파일에 쓰지 않기 위해서다. 그래서 공개 레포마다 비공개 신고를 켠다.
-- 레포 하나에만 다른 안내가 필요하면 그 레포에 같은 이름의 파일을 두어 덮는다.
+- Keep one `SECURITY.md` and one set of issue forms (`.github/ISSUE_TEMPLATE/`) in this repository instead of copying them into each repository.
+- Take security reports through GitHub private vulnerability reporting instead of email, so no personal address appears in a public file. Private vulnerability reporting is turned on in every public repository.
+- A repository that needs different guidance overrides it with its own file of the same name.
 
-## 견준 안
+## Options considered
 
-고른 안 밖에 견준 안과, 고르지 않은 이유다.
-
-| 안 | 고르지 않은 이유 |
+| Option | Why it was not chosen |
 | --- | --- |
-| 레포마다 `SECURITY.md`를 복사한다 | 안내를 바꿀 때 공개 레포 80개 넘게 고쳐야 한다 |
-| 연락처로 메일 주소를 쓴다 | 공개 파일과 `security.txt`에 개인 메일이 남는다 |
+| Copy `SECURITY.md` into every repository | Changing the guidance would mean editing more than 80 public repositories |
+| Use an email address as the contact | A personal address would stay in public files and in `security.txt` |
 
-## 결과
+## Consequences
 
-- 좋은 것: 한 파일을 고치면 모든 레포의 안내가 바뀐다.
-- 나쁜 것: 비공개 신고를 끈 레포에서는 안내한 버튼이 보이지 않는다. 새 공개 레포를 만들 때 신고를 켜야 한다(REPO-LIFECYCLE.md 1절).
+- Good: editing one file changes the guidance in every repository.
+- Bad: in a repository where private vulnerability reporting is off, the button the policy points to does not appear, so it has to be turned on whenever a new public repository is created.
